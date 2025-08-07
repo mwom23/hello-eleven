@@ -1,16 +1,29 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
+  <h3>Appcomponent username {{ name }}</h3>
+<ComponentC/>
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld.vue'
+import ComponentC from './components/ComponentC.vue'
+
+
 
 export default {
   name: 'App',
   components: {
-    HelloWorld
+    ComponentC,
+  },
+  data() {
+    return {
+      name:'Dan'
+    }
+  },
+  provide() {
+  return {
+    username: this.name,
   }
+    
+  },
 }
 </script>
 
